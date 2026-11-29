@@ -14,38 +14,46 @@
 
 @font-face {
     font-family: "latolight";
+    font-display: swap;
     src: url("/themes/ohniva/fonts/lato-light-responsive.eot");
     src: local("Lato Light"),
-        url("/themes/ohniva/fonts/lato-light-responsive.eot?#iefix") format("embedded-opentype"),
+        url("/themes/ohniva/fonts/lato-light-responsive.woff2") format("woff2"),
         url("/themes/ohniva/fonts/lato-light-responsive.woff") format("woff"),
-        url("/themes/ohniva/fonts/lato-light-responsive.ttf") format("truetype");
+        url("/themes/ohniva/fonts/lato-light-responsive.ttf") format("truetype"),
+        url("/themes/ohniva/fonts/lato-light-responsive.eot?#iefix") format("embedded-opentype");
 }
 
 @font-face {
     font-family: "latobold";
+    font-display: swap;
     src: url("/themes/ohniva/fonts/lato-bold-responsive.eot");
     src: local("Lato Bold"),
-        url("/themes/ohniva/fonts/lato-bold-responsive.eot?#iefix") format("embedded-opentype"),
+        url("/themes/ohniva/fonts/lato-bold-responsive.woff2") format("woff2"),
         url("/themes/ohniva/fonts/lato-bold-responsive.woff") format("woff"),
-        url("/themes/ohniva/fonts/lato-bold-responsive.ttf") format("truetype");
+        url("/themes/ohniva/fonts/lato-bold-responsive.ttf") format("truetype"),
+        url("/themes/ohniva/fonts/lato-bold-responsive.eot?#iefix") format("embedded-opentype");
 }
 
 @font-face {
     font-family: "latin_modern_roman_dunhil10Rg";
+    font-display: swap;
     src: url("/themes/ohniva/fonts/lmromandunh10-regular-resp.eot");
     src: local("Latin Modern Roman Dunhill"),
-        url("/themes/ohniva/fonts/lmromandunh10-regular-resp.eot?#iefix") format("embedded-opentype"),
+        url("/themes/ohniva/fonts/lmromandunh10-regular-resp.woff2") format("woff2"),
         url("/themes/ohniva/fonts/lmromandunh10-regular-resp.woff") format("woff"),
-        url("/themes/ohniva/fonts/lmromandunh10-regular-resp.ttf") format("truetype");
+        url("/themes/ohniva/fonts/lmromandunh10-regular-resp.ttf") format("truetype"),
+        url("/themes/ohniva/fonts/lmromandunh10-regular-resp.eot?#iefix") format("embedded-opentype");
 }
 
 @font-face {
     font-family: "engebrechtreregular";
+    font-display: swap;
     src: url("/themes/ohniva/fonts/engebrechtre.eot");
     src: local("Engebrechtre"),
-        url("/themes/ohniva/fonts/engebrechtre.eot?#iefix") format("embedded-opentype"),
+        url("/themes/ohniva/fonts/engebrechtre.woff2") format("woff2"),
         url("/themes/ohniva/fonts/engebrechtre.woff") format("woff"),
-        url("/themes/ohniva/fonts/engebrechtre.ttf") format("truetype");
+        url("/themes/ohniva/fonts/engebrechtre.ttf") format("truetype"),
+        url("/themes/ohniva/fonts/engebrechtre.eot?#iefix") format("embedded-opentype");
 }
 
 html {
@@ -320,9 +328,59 @@ button:hover, .oh-button:hover {
     text-shadow: 1px 0 0 #300;
 }
 
-.oh-nav__item--current .oh-nav__link {
+.oh-nav__item--current .oh-nav__link,
+.oh-nav__item--child-current > .oh-nav__link {
     color: #e7cc7e;
     text-shadow: 0 0 15px #b7fbff;
+}
+
+.oh-nav__item--has-children {
+    position: relative;
+}
+
+.oh-nav__toggle {
+    display: none;
+}
+
+.oh-nav__sub {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 40;
+    min-width: 190px;
+    margin: 0;
+    padding: 6px 0;
+    list-style: none;
+    background: #100c08;
+    border: 1px solid #c6a460;
+    display: none;
+    /* Twenty-four programme links are taller than a laptop viewport.
+       The panel scrolls instead of running off the screen, and the
+       pointer stays inside the parent item while it scrolls. */
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+}
+
+.oh-nav__item--has-children:hover > .oh-nav__sub,
+.oh-nav__item--has-children:focus-within > .oh-nav__sub {
+    display: block;
+}
+
+.oh-nav__sub .oh-nav__item {
+    float: none;
+    display: block;
+    margin: 0;
+}
+
+.oh-nav__sub .oh-nav__link {
+    padding: 4px 12px;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.oh-nav__sub .oh-nav__sub {
+    top: 0;
+    left: 100%;
 }
 
 .oh-actions {
@@ -977,16 +1035,10 @@ button:hover, .oh-button:hover {
     }
 }
 
-@media (max-width: 600px) {
-    body {
-        font-size: 16px;
-    }
-
-    .oh-brand, .oh-brand__logo {
-        width: 84px;
-        height: 84px;
-    }
-
+/* A tablet never hovers either, so the group keeps the same tap toggle
+   the phone gets. The nav already reads as a stacked list at this width;
+   the children open in place under their group instead of floating. */
+@media (max-width: 768px) {
     .oh-nav {
         float: none;
         clear: both;
@@ -1006,6 +1058,76 @@ button:hover, .oh-button:hover {
 
     .oh-nav__link {
         padding: 9px 0;
+    }
+
+    .oh-nav__item--has-children {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .oh-nav__item--has-children > .oh-nav__link {
+        flex: 1 1 auto;
+    }
+
+    .oh-nav__toggle {
+        display: inline-block;
+        flex: none;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 8px;
+        font: inherit;
+        line-height: 1;
+        color: #fcedc0;
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+    }
+
+    /* Tapping the link only flashes the panel before the browser follows
+       the href. The toggle owns the open state here; the hover and focus
+       rules that open the desktop flyout are suppressed. */
+    .oh-nav__item--has-children:hover > .oh-nav__sub,
+    .oh-nav__item--has-children:focus-within > .oh-nav__sub {
+        display: none;
+    }
+
+    .oh-nav__item--has-children.oh-nav__item--open > .oh-nav__sub {
+        display: block;
+    }
+
+    .oh-nav__sub {
+        position: static;
+        flex-basis: 100%;
+        min-width: 0;
+        max-height: none;
+        overflow: visible;
+        margin: 0 0 8px 14px;
+        padding: 0;
+        background: transparent;
+        border: 0;
+    }
+
+    .oh-nav__sub .oh-nav__item {
+        border-top: 0;
+    }
+
+    .oh-nav__sub .oh-nav__link {
+        padding: 6px 0;
+        font-size: 17px;
+        color: #e7cc7e;
+    }
+}
+
+@media (max-width: 600px) {
+    body {
+        font-size: 16px;
+    }
+
+    .oh-brand, .oh-brand__logo {
+        width: 84px;
+        height: 84px;
     }
 
     .oh-page-header {

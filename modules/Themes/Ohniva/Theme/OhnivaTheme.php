@@ -74,6 +74,9 @@ final class OhnivaTheme implements AuthPageTheme, ThemeModule
 
     /**
      * The template's production rail, group => [slug => label].
+     * Sixteen kaukliar.sk shows joined the four template groups on
+     * 2026-11-28 under two new ones, PREDSTAVENIA and SPRIEVODNÉ
+     * ATRAKCIE, the names kaukliar.sk itself uses for them.
      *
      * @var array<string, array<string, string>>
      */
@@ -81,19 +84,39 @@ final class OhnivaTheme implements AuthPageTheme, ThemeModule
         'ŠAŠO' => [
             'renesancny-saso' => 'Renesančný šašo',
             'stredoveky-saso' => 'Stredoveký šašo',
+            'sasko-fjodor' => 'Šaško Fjodor',
+            'sasko-gumo' => 'Šaško Gumo',
+            'show-na-hranie' => 'Show na Hran(i)e',
         ],
         'CHODULIARI' => [
             'najvyssi-remeselnici' => 'Najvyšší remeselníci',
             'iny-choduliari' => 'Iní choduliari',
+            'najvyssi-cirkusanti' => 'Najvyšší cirkušanti',
+            'najvyssi-elegosi' => 'Najvyšší Elegoši',
+            'najvyssi-kralovsky-dvor' => 'Najvyšší kráľovský dvor',
         ],
         'ŽONGLÉRSKO-SVETELNÉ SHOW' => [
             'denna-zonglerska-show' => 'Denná show',
             'svetelna-show' => 'Svetelná show',
+            'vampirosi' => 'Vampíroši',
+            'vhodna-show' => 'V(h)odná show na leto',
         ],
         'OHŇOVÁ SHOW' => [
             'ohnova-show' => 'Vážna ohňová show',
             'vesela-ohnova-show' => 'Veselá ohňová show',
             'bojova-ohnova-show' => 'Bojová ohňová show',
+        ],
+        'PREDSTAVENIA' => [
+            'cirkus-naopak' => 'Cirkus naopak',
+            'show-drsnosov' => 'Show Drsňošov',
+            'show-robosov' => 'Show robošov',
+            'kaukliar-hlada-zenu' => 'Kaukliar hľadá ženu',
+        ],
+        'SPRIEVODNÉ ATRAKCIE' => [
+            'sedlac-na-konoch' => 'Sedlač na koňoch',
+            'rozpravkaukliari' => 'RozprávKaukliari',
+            'skriatkovsky-dobre-vianoce' => 'Škriatkovsky dobré Vianoce',
+            'poulicne-showky' => 'Pouličné showky',
         ],
     ];
 
@@ -530,17 +553,65 @@ final class OhnivaTheme implements AuthPageTheme, ThemeModule
             . '</section>';
     }
 
+    /**
+     * One header item, with its children as a nested list.
+     *
+     * The header used to render the parent link and drop
+     * `$item->children` on the floor, so a menu richer than one
+     * level lost every second-level link with no error. The
+     * child list is a plain `<ul>` a phone can show under the
+     * parent, and IE6 lays it out with the floats it already
+     * uses elsewhere in this theme.
+     */
     private function navItem(ShellNavItem $item, string $currentPath): string
     {
         $current = $item->href === $currentPath
             || ('/' !== $item->href && str_starts_with($currentPath, rtrim($item->href, '/') . '/'));
 
-        return '<li class="oh-nav__item' . ($current ? ' oh-nav__item--current' : '') . '">'
+        $children = '';
+        $childCurrent = false;
+
+        foreach ($item->children as $child) {
+            $children .= $this->navItem($child, $currentPath);
+            $childCurrent = $childCurrent || $this->isCurrent($child, $currentPath);
+        }
+
+        $classes = 'oh-nav__item'
+            . ($current ? ' oh-nav__item--current' : '')
+            . ([] !== $item->children ? ' oh-nav__item--has-children' : '')
+            . ($childCurrent && !$current ? ' oh-nav__item--child-current' : '');
+
+        return '<li class="' . $classes . '">'
             . '<a class="oh-nav__link" href="' . self::e($item->href) . '"'
             . ($item->external ? ' rel="noopener noreferrer"' : '')
             . ($current ? ' aria-current="page"' : '')
             . '>' . self::e($item->label) . '</a>'
+            . ([] === $item->children ? '' : self::toggle($item))
+            . ([] === $item->children ? '' : '<ul class="oh-nav__sub">' . $children . '</ul>')
             . '</li>';
+    }
+
+    /**
+     * The tap target a phone needs to open a submenu.
+     *
+     * The desktop panel opens on hover, which a touch screen never
+     * sends; focusing the link only flashes the panel before the
+     * browser follows the href. The button is hidden on wider
+     * screens, where the hover and focus rules stay the only way in.
+     * `aria-expanded` is the state the script flips.
+     */
+    private static function toggle(ShellNavItem $item): string
+    {
+        return '<button type="button" class="oh-nav__toggle" aria-expanded="false" aria-label="'
+            . self::e('Podmenu: ' . $item->label) . '">'
+            . '<span class="oh-nav__toggle-glyph" aria-hidden="true">&#9662;</span>'
+            . '</button>';
+    }
+
+    private function isCurrent(ShellNavItem $item, string $currentPath): bool
+    {
+        return $item->href === $currentPath
+            || ('/' !== $item->href && str_starts_with($currentPath, rtrim($item->href, '/') . '/'));
     }
 
     private function localeLinks(ShellContext $context): string
