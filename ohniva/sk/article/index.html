@@ -1541,6 +1541,10 @@ button:hover, .oh-button:hover {
     display: none;
 }
 
+.oh-nav__menu-close {
+    display: none;
+}
+
 .oh-nav {
     float: right;
     width: auto;
@@ -2305,6 +2309,17 @@ button:hover, .oh-button:hover {
     }
 
     .oh-js .oh-nav__menu-glyph {
+        display: block;
+    }
+
+    /* The button shows the glyph that names what the next tap does:
+       the hamburger opens the list and the cross closes it. The state
+       is the aria-expanded the script already flips. */
+    .oh-js .oh-nav__menu[aria-expanded="true"] .oh-nav__menu-glyph {
+        display: none;
+    }
+
+    .oh-js .oh-nav__menu[aria-expanded="true"] .oh-nav__menu-close {
         display: block;
     }
 
@@ -3542,7 +3557,7 @@ textarea.oh-form__input {
 <header class="oh-header">
 <div class="oh-header__inner">
 <a class="oh-brand" href="../"><img class="oh-brand__logo" src="../../../themes/ohniva/logo.gif" alt="Nativa PHP Core" width="125" height="125"></a>
-<button type="button" class="oh-nav__menu" aria-expanded="false" aria-controls="oh-nav-list" aria-label="Menu"><span class="oh-nav__menu-glyph" aria-hidden="true">&#9776;</span></button>
+<button type="button" class="oh-nav__menu" aria-expanded="false" aria-controls="oh-nav-list" aria-label="Menu"><span class="oh-nav__menu-glyph" aria-hidden="true">&#9776;</span><span class="oh-nav__menu-close" aria-hidden="true">&#10005;</span></button>
 <nav class="oh-nav" aria-label="Hlavná navigácia"><ul class="oh-nav__list" id="oh-nav-list"><li class="oh-nav__item oh-nav__item--current"><a class="oh-nav__link" href="../" aria-current="page">Domov</a></li><li class="oh-nav__item"><a class="oh-nav__link" href="../blog/">Články</a></li></ul></nav>
 <div class="oh-actions"><span class="oh-locale"><a class="oh-locale__link" href="../../article/" hreflang="en">EN</a></span></div>
 <div class="oh-clear"></div>
