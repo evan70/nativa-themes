@@ -1537,6 +1537,10 @@ button:hover, .oh-button:hover {
     height: 125px;
 }
 
+.oh-nav__menu {
+    display: none;
+}
+
 .oh-nav {
     float: right;
     width: auto;
@@ -2280,6 +2284,40 @@ button:hover, .oh-button:hover {
    the phone gets. The nav already reads as a stacked list at this width;
    the children open in place under their group instead of floating. */
 @media (max-width: 768px) {
+    /* The whole list collapses behind one button. The oh-js class is
+       set only when the document can toggle it, so a browser without
+       the script keeps the stacked list and sees no dead control. */
+    .oh-js .oh-nav__menu {
+        display: inline-block;
+        float: right;
+        min-width: 44px;
+        min-height: 44px;
+        margin: 0;
+        padding: 0 10px;
+        font: inherit;
+        font-size: 22px;
+        line-height: 42px;
+        text-align: center;
+        color: #fcedc0;
+        background: transparent;
+        border: 1px solid #2a3034;
+        cursor: pointer;
+    }
+
+    .oh-js .oh-nav__menu-glyph {
+        display: block;
+    }
+
+    /* Cascade's phone reset shows every nav block with !important, so
+       the collapsed state has to answer in the same register. */
+    .oh-js .oh-nav {
+        display: none !important;
+    }
+
+    .oh-js .oh-nav.oh-nav--open {
+        display: block !important;
+    }
+
     .oh-nav {
         float: none;
         clear: both;
@@ -2700,6 +2738,12 @@ button:hover, .oh-button:hover {
  */
 
 .oh-form {
+    /* The Cascade baseline floats every `section` and gives it width:100%.
+       With this panel's own 22px padding that makes the border box 46px wider
+       than `.oh-article__body`, so the form hangs past the body's right edge.
+       Reset both on the one section that is a panel inside another panel. */
+    float: none;
+    width: auto;
     margin: 0 0 20px 0;
     padding: 18px 22px;
     border: 1px solid #1b1b1b;
@@ -2721,6 +2765,18 @@ button:hover, .oh-button:hover {
     --ndp-shadow: 0 8px 22px rgba(0, 0, 0, .65);
     --ndp-radius: 3px;
     --ndp-font: "latolight", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* Cascade's phone reset (< 768px) sets padding:0, float:left and width:100%
+ * with !important on every `section`. The form is a component panel, not a
+ * layout section, so it keeps its own box on a phone as well; the !important
+ * flags are the only way to beat that baseline's own `!important` flags. */
+@media (max-width: 767px) {
+    .oh-form {
+        float: none !important;
+        width: auto !important;
+        padding: 18px 22px !important;
+    }
 }
 
 .oh-form__title {
@@ -3146,6 +3202,15 @@ textarea.oh-form__input {
     }
 
     /*
+     * The class the collapse rules hang on. A browser without
+     * querySelector keeps the stacked list and never sees the button,
+     * so the control cannot exist without the behaviour behind it.
+     */
+    if (d.querySelector) {
+        d.documentElement.className += ' oh-js';
+    }
+
+    /*
      * Flip one group's class and its button state together, so the
      * stylesheet and a screen reader read the same open state.
      */
@@ -3159,6 +3224,100 @@ textarea.oh-form__input {
 
     function hasClass(node, name) {
         return !!node.className && (' ' + node.className + ' ').indexOf(' ' + name + ' ') !== -1;
+    }
+
+    function findToggle(item) {
+        var node = item.firstChild;
+
+        while (node) {
+            if (hasClass(node, 'oh-nav__toggle')) {
+                return node;
+            }
+
+            node = node.nextSibling;
+        }
+
+        return null;
+    }
+
+    function findNav() {
+        return d.querySelector ? d.querySelector('.oh-nav') : null;
+    }
+
+    function findMenu() {
+        return d.querySelector ? d.querySelector('.oh-nav__menu') : null;
+    }
+
+    function inside(node, target) {
+        return !!node && (node === target || (node.contains && node.contains(target)));
+    }
+
+    function closeGroups() {
+        var opens;
+        var n;
+        var toggle;
+
+        if (!d.querySelectorAll) {
+            return;
+        }
+
+        opens = d.querySelectorAll('.oh-nav__item--open');
+
+        for (n = 0; n < opens.length; n++) {
+            toggle = findToggle(opens[n]);
+
+            if (toggle) {
+                setOpen(opens[n], toggle, false);
+            }
+        }
+    }
+
+    /*
+     * One button owns the whole list on a phone. Closing it also closes
+     * the group inside, so reopening the nav starts from a known state.
+     */
+    function setNavOpen(open) {
+        var nav = findNav();
+        var menu = findMenu();
+
+        if (!nav || !menu) {
+            return;
+        }
+
+        if (open) {
+            if (!hasClass(nav, 'oh-nav--open')) {
+                nav.className += ' oh-nav--open';
+            }
+        } else if (hasClass(nav, 'oh-nav--open')) {
+            nav.className = nav.className.replace(' oh-nav--open', '');
+            closeGroups();
+        }
+
+        menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    /*
+     * The one menu button. Delegated from the document like the group
+     * toggles, so it works for the glyph inside the button too.
+     */
+    function navMenu(e) {
+        var t = e.target || e.srcElement;
+        var nav;
+
+        while (t && t !== d) {
+            if (hasClass(t, 'oh-nav__menu')) {
+                nav = findNav();
+                setNavOpen(!nav || !hasClass(nav, 'oh-nav--open'));
+
+                if (e.preventDefault) {
+                    e.preventDefault();
+                }
+
+                return;
+            }
+
+            t = t.parentNode;
+        }
     }
 
     /*
@@ -3193,6 +3352,45 @@ textarea.oh-form__input {
     }
 
     /*
+     * A tap outside an open group closes it, so the panel does not
+     * stay on screen while the reader scrolls the page. A click inside
+     * the group belongs to its link or its toggle and is left alone.
+     */
+    function navOutside(e) {
+        var t = e.target || e.srcElement;
+        var nav = findNav();
+        var menu = findMenu();
+        var opens;
+        var n;
+        var item;
+        var toggle;
+
+        if (!d.querySelectorAll) {
+            return;
+        }
+
+        if (nav && !inside(nav, t) && !inside(menu, t)) {
+            setNavOpen(false);
+        }
+
+        opens = d.querySelectorAll('.oh-nav__item--open');
+
+        for (n = 0; n < opens.length; n++) {
+            item = opens[n];
+
+            if (item === t || (item.contains && item.contains(t))) {
+                continue;
+            }
+
+            toggle = findToggle(item);
+
+            if (toggle) {
+                setOpen(item, toggle, false);
+            }
+        }
+    }
+
+    /*
      * Escape closes the group focus is inside and puts focus back on
      * its toggle, so a keyboard user does not walk back through the
      * list. Focus elsewhere is left alone: Escape in the page body
@@ -3204,12 +3402,16 @@ textarea.oh-form__input {
         var item;
         var toggle;
         var node;
+        var active;
+        var nav;
+        var menu;
 
         if (key !== 'Escape' && key !== 'Esc' && code !== 27) {
             return;
         }
 
-        node = d.activeElement;
+        active = d.activeElement;
+        node = active;
 
         while (node && node !== d) {
             if (hasClass(node, 'oh-nav__item--has-children')
@@ -3222,19 +3424,26 @@ textarea.oh-form__input {
         }
 
         if (!item) {
+            nav = findNav();
+            menu = findMenu();
+
+            if (nav && hasClass(nav, 'oh-nav--open')
+                && (inside(nav, active) || inside(menu, active))) {
+                setNavOpen(false);
+
+                if (menu && menu.focus) {
+                    menu.focus();
+                }
+
+                if (e.preventDefault) {
+                    e.preventDefault();
+                }
+            }
+
             return;
         }
 
-        node = item.firstChild;
-
-        while (node) {
-            if (hasClass(node, 'oh-nav__toggle')) {
-                toggle = node;
-                break;
-            }
-
-            node = node.nextSibling;
-        }
+        toggle = findToggle(item);
 
         if (!toggle) {
             return;
@@ -3252,10 +3461,14 @@ textarea.oh-form__input {
     }
 
     if (d.addEventListener) {
+        d.addEventListener('click', navMenu, false);
         d.addEventListener('click', navToggle, false);
+        d.addEventListener('click', navOutside, false);
         d.addEventListener('keydown', navEscape, false);
     } else if (d.attachEvent) {
+        d.attachEvent('onclick', navMenu);
         d.attachEvent('onclick', navToggle);
+        d.attachEvent('onclick', navOutside);
         d.attachEvent('onkeydown', navEscape);
     }
 
@@ -3329,7 +3542,8 @@ textarea.oh-form__input {
 <header class="oh-header">
 <div class="oh-header__inner">
 <a class="oh-brand" href="../"><img class="oh-brand__logo" src="../../themes/ohniva/logo.gif" alt="Nativa PHP Core" width="125" height="125"></a>
-<nav class="oh-nav" aria-label="Hlavná navigácia"><ul class="oh-nav__list"><li class="oh-nav__item"><a class="oh-nav__link" href="../">Home</a></li><li class="oh-nav__item"><a class="oh-nav__link" href="../blog/">Articles</a></li></ul></nav>
+<button type="button" class="oh-nav__menu" aria-expanded="false" aria-controls="oh-nav-list" aria-label="Menu"><span class="oh-nav__menu-glyph" aria-hidden="true">&#9776;</span></button>
+<nav class="oh-nav" aria-label="Hlavná navigácia"><ul class="oh-nav__list" id="oh-nav-list"><li class="oh-nav__item"><a class="oh-nav__link" href="../">Home</a></li><li class="oh-nav__item"><a class="oh-nav__link" href="../blog/">Articles</a></li></ul></nav>
 <div class="oh-actions"><span class="oh-locale"><a class="oh-locale__link" href="../sk/search/" hreflang="sk">SK</a></span></div>
 <div class="oh-clear"></div>
 </div>

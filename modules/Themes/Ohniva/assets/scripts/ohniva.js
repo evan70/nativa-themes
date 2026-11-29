@@ -26,6 +26,15 @@
     }
 
     /*
+     * The class the collapse rules hang on. A browser without
+     * querySelector keeps the stacked list and never sees the button,
+     * so the control cannot exist without the behaviour behind it.
+     */
+    if (d.querySelector) {
+        d.documentElement.className += ' oh-js';
+    }
+
+    /*
      * Flip one group's class and its button state together, so the
      * stylesheet and a screen reader read the same open state.
      */
@@ -39,6 +48,100 @@
 
     function hasClass(node, name) {
         return !!node.className && (' ' + node.className + ' ').indexOf(' ' + name + ' ') !== -1;
+    }
+
+    function findToggle(item) {
+        var node = item.firstChild;
+
+        while (node) {
+            if (hasClass(node, 'oh-nav__toggle')) {
+                return node;
+            }
+
+            node = node.nextSibling;
+        }
+
+        return null;
+    }
+
+    function findNav() {
+        return d.querySelector ? d.querySelector('.oh-nav') : null;
+    }
+
+    function findMenu() {
+        return d.querySelector ? d.querySelector('.oh-nav__menu') : null;
+    }
+
+    function inside(node, target) {
+        return !!node && (node === target || (node.contains && node.contains(target)));
+    }
+
+    function closeGroups() {
+        var opens;
+        var n;
+        var toggle;
+
+        if (!d.querySelectorAll) {
+            return;
+        }
+
+        opens = d.querySelectorAll('.oh-nav__item--open');
+
+        for (n = 0; n < opens.length; n++) {
+            toggle = findToggle(opens[n]);
+
+            if (toggle) {
+                setOpen(opens[n], toggle, false);
+            }
+        }
+    }
+
+    /*
+     * One button owns the whole list on a phone. Closing it also closes
+     * the group inside, so reopening the nav starts from a known state.
+     */
+    function setNavOpen(open) {
+        var nav = findNav();
+        var menu = findMenu();
+
+        if (!nav || !menu) {
+            return;
+        }
+
+        if (open) {
+            if (!hasClass(nav, 'oh-nav--open')) {
+                nav.className += ' oh-nav--open';
+            }
+        } else if (hasClass(nav, 'oh-nav--open')) {
+            nav.className = nav.className.replace(' oh-nav--open', '');
+            closeGroups();
+        }
+
+        menu.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    /*
+     * The one menu button. Delegated from the document like the group
+     * toggles, so it works for the glyph inside the button too.
+     */
+    function navMenu(e) {
+        var t = e.target || e.srcElement;
+        var nav;
+
+        while (t && t !== d) {
+            if (hasClass(t, 'oh-nav__menu')) {
+                nav = findNav();
+                setNavOpen(!nav || !hasClass(nav, 'oh-nav--open'));
+
+                if (e.preventDefault) {
+                    e.preventDefault();
+                }
+
+                return;
+            }
+
+            t = t.parentNode;
+        }
     }
 
     /*
@@ -73,6 +176,45 @@
     }
 
     /*
+     * A tap outside an open group closes it, so the panel does not
+     * stay on screen while the reader scrolls the page. A click inside
+     * the group belongs to its link or its toggle and is left alone.
+     */
+    function navOutside(e) {
+        var t = e.target || e.srcElement;
+        var nav = findNav();
+        var menu = findMenu();
+        var opens;
+        var n;
+        var item;
+        var toggle;
+
+        if (!d.querySelectorAll) {
+            return;
+        }
+
+        if (nav && !inside(nav, t) && !inside(menu, t)) {
+            setNavOpen(false);
+        }
+
+        opens = d.querySelectorAll('.oh-nav__item--open');
+
+        for (n = 0; n < opens.length; n++) {
+            item = opens[n];
+
+            if (item === t || (item.contains && item.contains(t))) {
+                continue;
+            }
+
+            toggle = findToggle(item);
+
+            if (toggle) {
+                setOpen(item, toggle, false);
+            }
+        }
+    }
+
+    /*
      * Escape closes the group focus is inside and puts focus back on
      * its toggle, so a keyboard user does not walk back through the
      * list. Focus elsewhere is left alone: Escape in the page body
@@ -84,12 +226,16 @@
         var item;
         var toggle;
         var node;
+        var active;
+        var nav;
+        var menu;
 
         if (key !== 'Escape' && key !== 'Esc' && code !== 27) {
             return;
         }
 
-        node = d.activeElement;
+        active = d.activeElement;
+        node = active;
 
         while (node && node !== d) {
             if (hasClass(node, 'oh-nav__item--has-children')
@@ -102,19 +248,26 @@
         }
 
         if (!item) {
+            nav = findNav();
+            menu = findMenu();
+
+            if (nav && hasClass(nav, 'oh-nav--open')
+                && (inside(nav, active) || inside(menu, active))) {
+                setNavOpen(false);
+
+                if (menu && menu.focus) {
+                    menu.focus();
+                }
+
+                if (e.preventDefault) {
+                    e.preventDefault();
+                }
+            }
+
             return;
         }
 
-        node = item.firstChild;
-
-        while (node) {
-            if (hasClass(node, 'oh-nav__toggle')) {
-                toggle = node;
-                break;
-            }
-
-            node = node.nextSibling;
-        }
+        toggle = findToggle(item);
 
         if (!toggle) {
             return;
@@ -132,10 +285,14 @@
     }
 
     if (d.addEventListener) {
+        d.addEventListener('click', navMenu, false);
         d.addEventListener('click', navToggle, false);
+        d.addEventListener('click', navOutside, false);
         d.addEventListener('keydown', navEscape, false);
     } else if (d.attachEvent) {
+        d.attachEvent('onclick', navMenu);
         d.attachEvent('onclick', navToggle);
+        d.attachEvent('onclick', navOutside);
         d.attachEvent('onkeydown', navEscape);
     }
 

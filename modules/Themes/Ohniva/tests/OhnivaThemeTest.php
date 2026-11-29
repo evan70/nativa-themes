@@ -722,6 +722,50 @@ final class OhnivaThemeTest extends TestCase
     }
 
     /**
+     * One button opens the whole list on a phone. The button and the
+     * collapse rules hang on the oh-js class, so a browser without the
+     * script keeps the stacked list instead of a control that cannot
+     * open anything.
+     */
+    #[Test]
+    public function theWholeMobileNavigationCollapsesBehindOneButton(): void
+    {
+        $header = (new OhnivaTheme())->header(self::shell());
+        $css = (string) file_get_contents(APP_BASE_PATH . '/modules/Themes/Ohniva/assets/critical/ohniva.css');
+        $js = (string) file_get_contents(APP_BASE_PATH . '/modules/Themes/Ohniva/assets/scripts/ohniva.js');
+
+        $this->assertMatchesRegularExpression(
+            '/<button type="button" class="oh-nav__menu" aria-expanded="false" aria-controls="oh-nav-list" aria-label="Menu">/',
+            $header,
+            'The header carries one button for the whole list.',
+        );
+        $this->assertStringContainsString(
+            '<ul class="oh-nav__list" id="oh-nav-list">',
+            $header,
+            'The button names the list it opens.',
+        );
+        $this->assertMatchesRegularExpression(
+            '/\.oh-js \.oh-nav__menu\s*\{[^}]*display\s*:\s*inline-block/s',
+            $css,
+            'A touch width shows the button only when the script is there.',
+        );
+        $this->assertMatchesRegularExpression(
+            '/\.oh-js \.oh-nav\s*\{\s*display\s*:\s*none\s*!important/s',
+            $css,
+            'The closed list is hidden at a touch width, above the phone reset.',
+        );
+        $this->assertMatchesRegularExpression(
+            '/\.oh-js \.oh-nav\.oh-nav--open\s*\{\s*display\s*:\s*block\s*!important/s',
+            $css,
+            'The open class shows the whole stack again.',
+        );
+        $this->assertStringContainsString("documentElement.className += ' oh-js'", $js);
+        $this->assertMatchesRegularExpression('/function navMenu\(/', $js);
+        $this->assertStringContainsString('function setNavOpen', $js);
+        $this->assertStringContainsString('oh-nav--open', $js);
+    }
+
+    /**
      * On a phone the desktop hover rule is suppressed and the open
      * class, set by the script, is the only thing that shows the list.
      */
@@ -780,6 +824,34 @@ final class OhnivaThemeTest extends TestCase
             $tablet,
             'The open class is what shows the children on a tablet.',
         );
+    }
+
+    /**
+     * A tap outside the open group leaves the panel on screen while the
+     * reader scrolls, with no second tap on the toggle in sight. The
+     * delegated click closes every open group the tap missed.
+     */
+    #[Test]
+    public function anOutsideTapClosesTheOpenSubmenu(): void
+    {
+        $js = (string) file_get_contents(APP_BASE_PATH . '/modules/Themes/Ohniva/assets/scripts/ohniva.js');
+
+        $this->assertMatchesRegularExpression(
+            '/function navOutside\(/',
+            $js,
+            'The script owns the outside tap behaviour.',
+        );
+        $this->assertStringContainsString(
+            "querySelectorAll('.oh-nav__item--open')",
+            $js,
+            'The handler finds the groups the tap left open.',
+        );
+        $this->assertStringContainsString(
+            'item.contains(t)',
+            $js,
+            'A tap inside the group is not an outside tap.',
+        );
+        $this->assertStringContainsString("addEventListener('click', navOutside", $js);
     }
 
     /**
