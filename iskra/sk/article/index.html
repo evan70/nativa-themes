@@ -7,15 +7,15 @@
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
             <link rel="ard" href="../../../.well-known/ard.json">
     <title>Nativa — Iskra theme</title>
-    <meta name="description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
-    <meta property="og:site_name" content="Nativa PHP Core">
+    <meta name="description" content="Weby a webové aplikácie na mieru.">
+    <meta property="og:site_name" content="responsive.sk">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nativa — Iskra theme">
-    <meta property="og:description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
+    <meta property="og:description" content="Weby a webové aplikácie na mieru.">
     <meta property="og:locale" content="sk_SK">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Nativa — Iskra theme">
-    <meta name="twitter:description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
+    <meta name="twitter:description" content="Weby a webové aplikácie na mieru.">
     <style>
 
 
@@ -32,6 +32,9 @@
     --theme-font-title: "Georgia", "Times New Roman", serif;
     --theme-font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
     --theme-font-mono: ui-monospace, "SFMono-Regular", "Menlo", monospace;
+    
+    --theme-header-height: 4.4375rem;
+    --theme-page-inset: 3rem;
 }
 
 
@@ -72,6 +75,23 @@ a {
 .is-header,
 .is-footer {
     border-bottom: 1px solid var(--is-line);
+}
+
+
+.is-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--is-paper);
+    background: color-mix(in srgb, var(--is-paper) 86%, transparent);
+    -webkit-backdrop-filter: blur(0.75rem);
+    backdrop-filter: blur(0.75rem);
+}
+
+html[data-iskra-menu-open] .is-header {
+    background: var(--is-paper);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
 }
 
 .is-footer {
@@ -1133,7 +1153,7 @@ textarea.is-form__input {
         })();</script>
 </head>
 <body class="iskra-shell">
-    <header class="is-header"><div class="is-header__inner"><a class="is-header__brand" href="../">Nativa PHP Core</a><button type="button" class="is-icon-btn is-menu" data-iskra-menu aria-expanded="false" aria-controls="is-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><div class="is-header__controls"><button type="button" class="is-icon-btn is-theme-toggle" data-theme-toggle aria-label="Toggle light and dark mode" title="Light / dark"><svg class="is-theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="is-theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></header>
+    <header class="is-header"><div class="is-header__inner"><a class="is-header__brand" href="../">responsive.sk</a><button type="button" class="is-icon-btn is-menu" data-iskra-menu aria-expanded="false" aria-controls="is-nav" aria-label="Menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></button><nav class="is-nav" id="is-nav"><a class="is-nav__link" href="../" aria-current="page">Domov</a><a class="is-nav__link" href="../blog/">Články</a><a class="is-nav__link" href="../">Docs</a></nav><div class="is-header__controls"><div class="is-locale" aria-label="Language"><a class="is-locale__link" href="./" hreflang="sk" aria-current="true">SK</a><a class="is-locale__link" href="../../article/" hreflang="en">EN</a></div><button type="button" class="is-icon-btn is-theme-toggle" data-theme-toggle aria-label="Toggle light and dark mode" title="Light / dark"><svg class="is-theme-toggle__sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg><svg class="is-theme-toggle__moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg></button></div></div></header>
 <main class="is-main">
     <article class="is-article"><h1 class="is-article__title">Témy ako moduly, nie ako priečinok</h1><p class="is-article__meta">18. októbra 2026 · inžinierstvo · 4 min čítania</p><div class="is-article__body">    <p class="lede">Téma je jediná časť stránky, ktorú čitateľ vidí, a zároveň jediná časť,
     s ktorou vývojár zaobchádza ako s dekoráciou. Táto ukážková stránka robí ten rozdiel
@@ -1171,7 +1191,7 @@ textarea.is-form__input {
     <blockquote>Ak stránka potrebuje triedu, ktorú téma nemá, zlá je stránka —
     nie téma.</blockquote></div></article>
 </main>
-<footer class="is-footer"><div class="is-footer__inner"><span class="is-footer__year">© 2026 Nativa PHP Core</span></div></footer>
+<footer class="is-footer"><div class="is-footer__inner"><span class="is-footer__year">© 2026 responsive.sk</span><nav class="is-nav"><a class="is-nav__link" href="../">Privacy</a><a class="is-nav__link" href="../">Docs</a><a class="is-nav__link" href="../">Cookies</a></nav></div></footer>
     <!-- Theme toggle handler — flips data-theme on <html>, persisted to localStorage -->
     <script>/**
  * Shared theme toggle handler — one copy inlined by FrontendLayout for

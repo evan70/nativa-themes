@@ -7,15 +7,15 @@
     <link rel="icon" type="image/svg+xml" href="../../../favicon.svg">
             <link rel="ard" href="../../../.well-known/ard.json">
     <title>Nativa — Boson theme</title>
-    <meta name="description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
-    <meta property="og:site_name" content="Nativa PHP Core">
+    <meta name="description" content="Weby a webové aplikácie na mieru.">
+    <meta property="og:site_name" content="responsive.sk">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nativa — Boson theme">
-    <meta property="og:description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
+    <meta property="og:description" content="Weby a webové aplikácie na mieru.">
     <meta property="og:locale" content="sk_SK">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Nativa — Boson theme">
-    <meta name="twitter:description" content="Nativa PHP Core — the kernel-only tree: zero-dependency runtime, attribute routing, a middleware pipeline, per-module SQLite connections and a theme that needs no build.">
+    <meta name="twitter:description" content="Weby a webové aplikácie na mieru.">
     <link rel="preload" href="../../../fonts/inter-400-0c9c05bd.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="../../../fonts/roboto-condensed-400-081b9834.woff2" as="font" type="font/woff2" crossorigin>
     <style>
@@ -40,14 +40,19 @@
 </head>
 <body class="boson-shell">
     <header class="bo-header" data-bo-header>
+<input type="checkbox" id="bo-nav-toggle" class="bo-burger-input" aria-label="Open navigation" aria-controls="bo-mobile-menu">
 <div class="bo-header__bar">
 <span class="bo-header__dots" aria-hidden="true"></span>
-<a class="bo-header__brand" href="../"><span class="bo-header__mark"><img class="bo-header__mark-img" src="../../../favicon.svg" alt="" width="22" height="22"></span><span class="bo-header__wordmark">Nativa PHP Core</span></a>
-<form class="bo-search" method="get" action="../blog/" role="search" toolname="searchArticles" tooldescription="Search published articles on this site by keyword."><label class="bo-sr-only" for="bo-search-input">Search articles</label><input class="bo-search__input" id="bo-search-input" type="search" name="q" toolparamdescription="Words to look for in article titles and text." placeholder="Search" autocomplete="off"></form><div class="bo-actions">
+<a class="bo-header__brand" href="../"><span class="bo-header__mark"><img class="bo-header__mark-img" src="../../../favicon.svg" alt="" width="22" height="22"></span><span class="bo-header__wordmark">responsive.sk</span></a>
+<nav class="bo-nav" aria-label="Primary"><span class="bo-nav__item"><a class="bo-nav__link bo-nav__link--active" href="../" aria-current="page">Domov</a></span><span class="bo-nav__item"><a class="bo-nav__link" href="../blog/">Články</a></span><span class="bo-nav__item"><a class="bo-nav__link" href="../">Docs</a></span></nav>
+<form class="bo-search" method="get" action="../blog/" role="search" toolname="searchArticles" tooldescription="Search published articles on this site by keyword."><label class="bo-sr-only" for="bo-search-input">Hľadať v článkoch</label><input class="bo-search__input" id="bo-search-input" type="search" name="q" toolparamdescription="Words to look for in article titles and text." placeholder="Hľadať" autocomplete="off"></form><div class="bo-actions">
+<span class="bo-locale"><a class="bo-locale__link bo-locale__link--active" href="./" aria-current="true" hreflang="sk">sk</a><a class="bo-locale__link" href="../../tags/" hreflang="en">en</a></span>
+<label class="bo-burger" for="bo-nav-toggle" title="Menu"><span class="bo-burger__open" aria-hidden="true"></span><span class="bo-burger__close" aria-hidden="true"></span></label>
 </div>
 <span class="bo-header__dots" aria-hidden="true"></span>
 </div>
-
+<div class="bo-mobile" id="bo-mobile-menu"><nav class="bo-mobile__nav" aria-label="Mobile"><a class="bo-mobile__link" href="../" aria-current="page">Domov</a><a class="bo-mobile__link" href="../blog/">Články</a><a class="bo-mobile__link" href="../">Docs</a></nav><form class="bo-search-form bo-mobile__search" method="get" action="../blog/" role="search" toolname="searchArticlesMobile" tooldescription="Search published articles on this site by keyword."><label class="bo-sr-only" for="bo-mobile-search">Hľadať v článkoch</label><input class="bo-search-form__input" id="bo-mobile-search" type="search" name="q" toolparamdescription="Words to look for in article titles and text." placeholder="Hľadať" autocomplete="off"><button class="bo-search-form__submit" type="submit">Hľadať</button></form><div class="bo-mobile__locale"><span class="bo-locale"><a class="bo-mobile__link bo-mobile__link--locale bo-locale__link--active" href="./" aria-current="true" hreflang="sk">sk</a><a class="bo-mobile__link bo-mobile__link--locale" href="../../tags/" hreflang="en">en</a></span>
+</div></div>
 </header>
 <main class="bo-main">
     <section class="bo-page"><header class="bo-page__head"><p class="bo-page__label">Taxonomy</p><h1 class="bo-page__title">Tags</h1><p class="bo-page__sub">Browse articles by tag.</p></header><div class="bo-cloud"><a class="bo-chip" href="../tags/">php (6)</a><a class="bo-chip" href="../tags/">architektúra (5)</a><a class="bo-chip" href="../tags/">jadro (4)</a><a class="bo-chip" href="../tags/">sqlite (3)</a><a class="bo-chip" href="../tags/">témy (2)</a><a class="bo-chip" href="../tags/">testovanie (1)</a><a class="bo-chip" href="../tags/">výkon (1)</a><a class="bo-chip" href="../tags/">moduly (1)</a></div><div class="bo-grid"><article class="bo-card"><img class="bo-card__cover" src="../../../covers/temy-ako-moduly-pre-deti.svg" alt="Témy ako moduly, nie ako priečinok" loading="eager" fetchpriority="high" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-18 &middot; inžinierstvo &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">Témy ako moduly, nie ako priečinok</a></h2><p class="bo-card__text">Téma je rez s triedou, assetmi a testami — nainštaluje a odstráni ju ten istý nástroj ako čokoľvek iné.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article><article class="bo-card"><img class="bo-card__cover" src="../../../covers/kontrakt-bez-zakaznikov.svg" alt="Zmluva bez zákazníkov" loading="eager" fetchpriority="high" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-15 &middot; architektúra &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">Zmluva bez zákazníkov</a></h2><p class="bo-card__text">Čo sľubuje port jadra, keď sa nikto nemá na čo opýtať: tvar odpovede, nie odpoveď.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article><article class="bo-card"><img class="bo-card__cover" src="../../../covers/sudo-posledne-pre-deti.svg" alt="Posledné sudo, ktoré som potreboval" loading="eager" fetchpriority="high" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-12 &middot; poznámky &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">Posledné sudo, ktoré som potreboval</a></h2><p class="bo-card__text">Jeden príkaz, jeden dôvod a nasadenie, ktoré už nepýta ani jedno z toho.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article><article class="bo-card"><img class="bo-card__cover" src="../../../covers/filozofia-menej-vrstiev.svg" alt="Filozofia menšieho počtu vrstiev" loading="lazy" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-09 &middot; dizajn &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">Filozofia menšieho počtu vrstiev</a></h2><p class="bo-card__text">Každá vrstva, ktorú pridáš, je miesto, kde požiadavka prestane byť tvoja.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article><article class="bo-card"><img class="bo-card__cover" src="../../../covers/opcache-a-jit-prekompilacia.svg" alt="OPcache a JIT, merané" loading="lazy" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-05 &middot; výkon &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">OPcache a JIT, merané</a></h2><p class="bo-card__text">Čo teplá pamäť opcodu naozaj prinesie na jednom module a kde JIT nepomôže vôbec.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article><article class="bo-card"><img class="bo-card__cover" src="../../../covers/c-rozsirenia-php-api.svg" alt="C API nie je jediný bod rozšírenia" loading="lazy" decoding="async" width="720" height="360"><p class="bo-card__meta">2026-10-01 &middot; moduly &middot; Ivan Paldan</p><h2 class="bo-card__title"><a href="../article/">C API nie je jediný bod rozšírenia</a></h2><p class="bo-card__text">Modul môže byť priečinok. To je celý model rozšírenia a stačí to.</p><a class="bo-card__more" href="../article/">Read article &rarr;</a></article></div></section>
@@ -56,15 +61,16 @@
 <div class="bo-footer__content">
 <div class="bo-footer__top">
 <span class="bo-footer__holder" aria-hidden="true"></span>
-<a class="bo-footer__social" href="../blog/">Blog</a>
+<a class="bo-footer__social" href="../blog/">Články</a>
 <span class="bo-footer__dots" aria-hidden="true"></span>
-<a class="bo-footer__aside" href="../">Home</a>
+<a class="bo-footer__aside" href="../">Domov</a>
+<span class="bo-locale"><a class="bo-footer__aside bo-locale__link--active" href="./" aria-current="true" hreflang="sk">sk</a><a class="bo-footer__aside" href="../../tags/" hreflang="en">en</a></span>
 <span class="bo-footer__holder" aria-hidden="true"></span>
 </div>
 <div class="bo-footer__bottom">
 <span class="bo-footer__holder" aria-hidden="true"></span>
-<span class="bo-footer__copyright">&copy; 2026 Nativa PHP Core</span>
-<span class="bo-footer__holder" aria-hidden="true"></span>
+<span class="bo-footer__copyright">&copy; 2026 responsive.sk</span>
+<a class="bo-footer__link" href="../">Privacy</a><a class="bo-footer__link" href="../">Docs</a><a class="bo-footer__link" href="../">Cookies</a><span class="bo-footer__holder" aria-hidden="true"></span>
 </div>
 </div>
 </footer>
